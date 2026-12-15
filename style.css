@@ -1,7 +1,16 @@
+/* GLOBAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-/* =================================
-   ELECTROMART - CHARCOAL & ORANGE
-================================= */
+body {
+    font-family: Arial, sans-serif;
+    background: #fff7ed;
+    color: #111827;
+    line-height: 1.6;
+}
 
 /* MAIN HEADER */
 header {
@@ -248,6 +257,102 @@ footer {
     .featured h2,
     .benefits h2 {
         font-size: 25px;
+    }
+}
+
+/* =================================
+   PRODUCTS PAGE DESIGN
+================================= */
+
+.products-intro {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(110deg, #111827, #1f2937 65%, #f97316);
+    color: white;
+}
+
+.products-intro h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: white;
+}
+
+.products-intro p {
+    color: #f3f4f6;
+    font-size: 17px;
+}
+
+/* AVAILABLE ELECTRONICS SECTION */
+.products-intro + section {
+    padding: 55px 6%;
+    text-align: center;
+    background: #fff7ed;
+}
+
+.products-intro + section h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+    color: #111827;
+}
+
+/* PRODUCT TABLE */
+.products-intro + section table {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(17, 24, 39, 0.10);
+}
+
+.products-intro + section th {
+    background: #1f2937;
+    color: white;
+    padding: 18px 15px;
+}
+
+.products-intro + section td {
+    padding: 17px 15px;
+    border-bottom: 1px solid #fed7aa;
+    color: #374151;
+}
+
+.products-intro + section tbody tr:nth-child(even) {
+    background: #fff7ed;
+}
+
+.products-intro + section tbody tr:hover {
+    background: #ffedd5;
+}
+
+.products-intro + section td:first-child {
+    font-weight: bold;
+}
+
+.products-intro + section td:nth-child(4) {
+    color: #ea580c;
+    font-weight: bold;
+}
+
+.products-intro + section td:last-child {
+    color: #15803d;
+    font-weight: bold;
+}
+
+/* MOBILE TABLE */
+@media (max-width: 650px) {
+    .products-intro + section {
+        overflow-x: auto;
+    }
+
+    .products-intro + section table {
+        min-width: 650px;
+    }
+
+    .products-intro h2 {
+        font-size: 28px;
     }
 }
 
