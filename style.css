@@ -197,3 +197,73 @@ footer {
         padding: 8px;
     }
 }
+
+/* PRODUCTS PAGE INTRO */
+.products-intro {
+    text-align: center;
+    padding: 45px 20px 20px;
+}
+
+.products-intro h2 {
+    font-size: 30px;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.products-intro p {
+    color: #64748b;
+    font-size: 17px;
+}
+
+/* AVAILABLE ELECTRONICS */
+.products-intro + section {
+    padding: 20px 5% 45px;
+    text-align: center;
+}
+
+.products-intro + section h2 {
+    color: #1d4ed8;
+    margin-bottom: 20px;
+}
+
+/* PRODUCT TABLE */
+table {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+th {
+    background: #1e40af;
+    color: white;
+    padding: 17px 12px;
+}
+
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:nth-child(even) {
+    background: #eff6ff;
+}
+
+tr:hover {
+    background: #dbeafe;
+}
+
+@media (max-width: 600px) {
+    .products-intro + section {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+}
+
