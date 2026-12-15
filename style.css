@@ -1,3 +1,4 @@
+
 /* GLOBAL STYLING */
 * {
     margin: 0;
@@ -7,33 +8,33 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #fff7ed;
-    color: #111827;
+    background-color: #f4f7fb;
+    color: #1e293b;
     line-height: 1.6;
 }
 
-/* MAIN HEADER */
+/* HEADER */
 header {
-    background: #111827;
+    background-color: #0f172a;
     color: white;
-    text-align: left;
-    padding: 22px 7%;
+    text-align: center;
+    padding: 25px;
 }
 
 header h1 {
-    color: #f97316;
-    font-size: 30px;
+    font-size: 32px;
+    color: #38bdf8;
 }
 
 header p {
-    color: #e5e7eb;
+    margin-top: 5px;
 }
 
 /* NAVIGATION */
 nav {
-    background: #1f2937;
-    padding: 16px;
+    background-color: #1e293b;
     text-align: center;
+    padding: 15px;
 }
 
 nav a {
@@ -41,24 +42,22 @@ nav a {
     text-decoration: none;
     margin: 0 18px;
     font-weight: bold;
-    transition: 0.3s;
 }
 
 nav a:hover {
-    color: #f97316;
+    color: #38bdf8;
 }
 
-/* HERO BANNER */
+/* HERO SECTION */
 .hero {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 30px;
-    text-align: left;
-    padding: 65px 7%;
-    min-height: 350px;
-    background: linear-gradient(110deg, #111827 0%, #1f2937 62%, #f97316 62%, #ea580c 100%);
+    background: linear-gradient(120deg, #0b1224, #123b70, #2563eb);
     color: white;
+    text-align: left;
+    padding: 75px 7%;
 }
 
 .hero-content {
@@ -67,20 +66,18 @@ nav a:hover {
 
 .hero h2 {
     font-size: 42px;
-    line-height: 1.2;
     margin-bottom: 18px;
 }
 
 .hero h2 span {
-    display: block;
-    color: #f97316;
+    color: #38bdf8;
 }
 
 .hero p {
-    color: #f3f4f6;
-    font-size: 17px;
+    font-size: 18px;
+    color: #dbeafe;
     max-width: 480px;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
 }
 
 .hero-image {
@@ -92,107 +89,103 @@ nav a:hover {
     width: 100%;
     max-height: 280px;
     object-fit: contain;
-    filter: drop-shadow(0 12px 15px rgba(0, 0, 0, 0.35));
 }
 
-/* EXPLORE PRODUCTS BUTTON */
+/* SHOP BUTTON */
 .shop-btn {
     display: inline-block;
-    background: #f97316;
-    color: white;
-    padding: 13px 25px;
-    border-radius: 25px;
+    background: #38bdf8;
+    color: #082f49;
+    padding: 14px 30px;
+    border-radius: 30px;
     text-decoration: none;
     font-weight: bold;
     transition: 0.3s;
 }
 
 .shop-btn:hover {
-    background: #ea580c;
+    background: white;
+    color: #1d4ed8;
     transform: translateY(-3px);
 }
 
-/* HOME PAGE SECTIONS */
+/* HOME SECTIONS */
 .categories,
 .featured,
 .benefits {
-    padding: 55px 7%;
+    padding: 65px 7%;
     text-align: center;
 }
 
-.categories {
-    background: #fff7ed;
+.categories,
+.benefits {
+    background: #f1f5f9;
 }
 
 .featured {
-    background: #ffffff;
-}
-
-.benefits {
-    background: #fff7ed;
+    background: white;
 }
 
 .categories h2,
 .featured h2,
 .benefits h2 {
-    color: #111827;
-    font-size: 30px;
-    margin-bottom: 30px;
+    font-size: 32px;
+    color: #0f172a;
+    margin-bottom: 35px;
 }
 
-/* CATEGORY, PRODUCT AND BENEFIT GRIDS */
+/* GRIDS */
 .category-container,
 .product-container,
 .benefit-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
 }
 
 /* CARDS */
 .category,
 .product,
 .benefit {
-    background: #ffffff;
-    padding: 22px;
-    border-radius: 12px;
-    border: 1px solid #fed7aa;
-    box-shadow: 0 4px 15px rgba(17, 24, 39, 0.07);
-    transition: 0.3s ease;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.07);
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
 }
 
 .category:hover,
 .product:hover,
 .benefit:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 22px rgba(249, 115, 22, 0.15);
-    border-color: #f97316;
-}
-
-/* CARD HEADINGS */
-.category h3,
-.product h3,
-.benefit h3 {
-    color: #111827;
-    font-size: 18px;
-    margin-bottom: 10px;
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14);
+    border-color: #93c5fd;
 }
 
 /* CARD TEXT */
+.category h3,
+.product h3,
+.benefit h3 {
+    color: #1d4ed8;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
 .category p,
 .product p,
 .benefit p {
-    color: #6b7280;
-    font-size: 14px;
-    line-height: 1.6;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
 }
 
 /* PRODUCT IMAGES */
 .product img {
     width: 100%;
-    height: 160px;
+    height: 180px;
     object-fit: contain;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
     transition: transform 0.3s ease;
 }
 
@@ -202,20 +195,84 @@ nav a:hover {
 
 /* PRODUCT PRICES */
 .product p {
-    color: #ea580c;
+    color: #15803d;
     font-weight: bold;
 }
 
 /* FOOTER */
 footer {
-    background: #111827;
+    background-color: #0f172a;
     color: white;
     text-align: center;
     padding: 20px;
-    margin-top: 0;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* PRODUCTS PAGE */
+.products-intro {
+    text-align: center;
+    padding: 65px 20px 35px;
+    background: linear-gradient(135deg, #0b1224, #142b50);
+    color: white;
+}
+
+.products-intro h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.products-intro p {
+    color: #cbd5e1;
+}
+
+.products-table-section {
+    padding: 50px 6%;
+    text-align: center;
+    background: #f1f5f9;
+}
+
+.products-table-section h2 {
+    font-size: 28px;
+    color: #0f172a;
+    margin-bottom: 30px;
+}
+
+.products-table-section table {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.10);
+}
+
+.products-table-section th {
+    background: #123b70;
+    color: white;
+    padding: 20px 15px;
+}
+
+.products-table-section td {
+    padding: 19px 15px;
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.products-table-section tbody tr:nth-child(even) {
+    background: #f1f7ff;
+}
+
+.products-table-section tbody tr:hover {
+    background: #dbeafe;
+}
+
+.products-table-section td:nth-child(4) {
+    color: #15803d;
+    font-weight: bold;
+}
+
+/* RESPONSIVE DESIGN */
 @media (max-width: 650px) {
     nav a {
         display: inline-block;
@@ -226,7 +283,6 @@ footer {
         flex-direction: column;
         text-align: center;
         padding: 50px 7%;
-        background: linear-gradient(160deg, #111827 0%, #1f2937 72%, #f97316 72%);
     }
 
     .hero-content,
@@ -253,106 +309,12 @@ footer {
         padding: 40px 5%;
     }
 
-    .categories h2,
-    .featured h2,
-    .benefits h2 {
-        font-size: 25px;
-    }
-}
-
-/* =================================
-   PRODUCTS PAGE DESIGN
-================================= */
-
-.products-intro {
-    text-align: center;
-    padding: 60px 20px;
-    background: linear-gradient(110deg, #111827, #1f2937 65%, #f97316);
-    color: white;
-}
-
-.products-intro h2 {
-    font-size: 36px;
-    margin-bottom: 12px;
-    color: white;
-}
-
-.products-intro p {
-    color: #f3f4f6;
-    font-size: 17px;
-}
-
-/* AVAILABLE ELECTRONICS SECTION */
-.products-intro + section {
-    padding: 55px 6%;
-    text-align: center;
-    background: #fff7ed;
-}
-
-.products-intro + section h2 {
-    font-size: 30px;
-    margin-bottom: 30px;
-    color: #111827;
-}
-
-/* PRODUCT TABLE */
-.products-intro + section table {
-    width: 100%;
-    max-width: 1100px;
-    margin: auto;
-    border-collapse: collapse;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(17, 24, 39, 0.10);
-}
-
-.products-intro + section th {
-    background: #1f2937;
-    color: white;
-    padding: 18px 15px;
-}
-
-.products-intro + section td {
-    padding: 17px 15px;
-    border-bottom: 1px solid #fed7aa;
-    color: #374151;
-}
-
-.products-intro + section tbody tr:nth-child(even) {
-    background: #fff7ed;
-}
-
-.products-intro + section tbody tr:hover {
-    background: #ffedd5;
-}
-
-.products-intro + section td:first-child {
-    font-weight: bold;
-}
-
-.products-intro + section td:nth-child(4) {
-    color: #ea580c;
-    font-weight: bold;
-}
-
-.products-intro + section td:last-child {
-    color: #15803d;
-    font-weight: bold;
-}
-
-/* MOBILE TABLE */
-@media (max-width: 650px) {
-    .products-intro + section {
+    .products-table-section {
         overflow-x: auto;
     }
 
-    .products-intro + section table {
+    .products-table-section table {
         min-width: 650px;
-    }
-
-    .products-intro h2 {
-        font-size: 28px;
     }
 }
 
