@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ElectroMart - Online Electronics Store</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ElectroMart | Electronics & Gaming</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
 </head>
 
 <body>
@@ -65,73 +64,26 @@
 </div>
         </div>
     </section>
-    <section class="featured">
-    <h2>Featured Products</h2>
-
-<div class="product-container">
-
-    <div class="product">
-        <img src="images/laptop.jpg" alt="HP Laptop">
-        <h3>HP Laptop</h3>
-        <p>Price: Rs. 120,000</p>
-    </div>
-
-    <div class="product">
-        <img src="images/samsung.jpg" alt="Samsung Smartphone">
-        <h3>Samsung Smartphone</h3>
-        <p>Price: Rs. 85,000</p>
-    </div>
-
-    <div class="product">
-        <img src="images/headphone.jpg" alt="Wireless Headphones">
-        <h3>Wireless Headphones</h3>
-        <p>Price: Rs. 5,000</p>
-    </div>
-
-    <div class="product">
-        <img src="images/DELL.jpg" alt="Dell Monitor">
-        <h3>Dell Monitor</h3>
-        <p>Price: Rs. 35,000</p>
-    </div>
-
-    <div class="product">
-        <img src="images/Keyboard.jpg" alt="Logitech Keyboard">
-        <h3>Logitech Keyboard</h3>
-        <p>Price: Rs. 4,500</p>
-    </div>
-
-    <div class="product">
-        <img src="images/mouse.jpg" alt="Wireless Mouse">
-        <h3>Wireless Mouse</h3>
-        <p>Price: Rs. 2,000</p>
-    </div>
-
-</div>
+    <section id="shop">
+      <div class="line">
+        <h2 id="title">Explore all products</h2>
+        <select aria-label="Sort products">
+          <option value="0">Featured</option>
+          <option value="1">Lowest price</option>
+          <option value="-1">Highest price</option>
+        </select>
+      </div>
+      <button id="reset" hidden>× Clear filters</button>
+      <div id="products"></div>
     </section>
-    <section class="benefits">
-    <h2>Why Choose ElectroMart?</h2>
-
-    <div class="benefit-container">
-        <div class="benefit">
-            <h3>Quality Products</h3>
-            <p>We feature reliable electronics for everyday needs.</p>
-        </div>
-
-        <div class="benefit">
-            <h3>Affordable Prices</h3>
-            <p>Explore technology products at budget-friendly prices.</p>
-        </div>
-
-        <div class="benefit">
-            <h3>Wide Selection</h3>
-            <p>Find laptops, phones, headphones and accessories in one place.</p>
-        </div>
-    </div>
-</section>
-    <footer>
-        <p>© 2026 ElectroMart. All Rights Reserved.</p>
-        <p>Your Trusted Online Electronics Store</p>
-    </footer>
-
+  </main>
+  <footer><div class="wrap line"><div><b>ElectroMart</b><p>© 2026 ElectroMart · Pakistan<br><a href="tel:+923006125396">0300 6125396</a> · <a href="mailto:electromartofficial@gmail.com">electromartofficial@gmail.com</a></p></div>
+    <a href="index.html#shop" data-shop>Shop</a><a href="about.html">About us</a><a href="faqs.html">FAQs</a><a href="orders.html">My orders</a><a href="index.html#basket">View cart</a><a href="#home">Back to top ↑</a></div></footer>
+  <dialog aria-labelledby="heading">
+    <button id="close" aria-label="Close">×</button>
+    <h2 id="heading"></h2>
+    <div id="panel"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
 </body>
 </html>
