@@ -7,62 +7,39 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
 </head>
-
-<body>
-    <header>
-        <h1>ElectroMart</h1>
-        <p>Your One-Stop Electronics Store</p>
-    </header>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="product.html">Products</a>
-        <a href="form.html">Order Now</a>
-        <a href="about.html">About Us</a>
-    </nav>
-   <main> 
-<section class="hero">
-
-    <div class="hero-content">
-        <h2>Welcome to <span>ElectroMart</span></h2>
-
-        <p>
-            Discover quality electronics, the latest gadgets,
-            and affordable technology products all in one place.
-        </p>
-
-        <a href="product.html" class="shop-btn">Explore Products</a>
+<body id="home">
+  <div id="load-help" style="padding:16px;background:#ffefbb;color:#112342">If the store looks incomplete, extract the entire ZIP first. Open index.html from the extracted folder with styles.css, script.js and images beside it.</div>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="index.html"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#2463ff" d="M13 1H30L18 15H29L4 36L12 21H1Z"/></svg>Electro<span>Mart</span></a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="index.html#shop" data-shop>Shop</a>
+        <a href="index.html#gaming">Gaming</a>
+        <a href="index.html#deals">Deals</a>
+        <a href="about.html">About</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="orders.html">My orders</a>
+      </nav>
+      <form role="search">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input type="search" placeholder="Search products or specs…" aria-label="Search products">
+      </form>
+      <button id="saved" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg></button>
+      <button id="cart"><svg viewBox="0 0 24 24"><path d="M1 3h3l3 13h13l2-9H5"/><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg>Cart <b id="count">0</b></button>
     </div>
-
-    <div class="hero-image">
-        <img src="images/laptop.jpg" alt="Laptop">
-    </div>
-
-</section>
-
-    <section class="categories">
-        <h2>Shop by Categories</h2>
-
-        <div class="category-container">
-           <div class="category">
-    <h3>Laptops</h3>
-    <p>Explore laptops for education, business and entertainment.</p>
-</div>
-
-<div class="category">
-    <h3>Mobile Phones</h3>
-    <p>Discover smartphones with modern features and performance.</p>
-</div>
-
-<div class="category">
-    <h3>Headphones</h3>
-    <p>Enjoy clear sound with wired and wireless headphones.</p>
-</div>
-
-<div class="category">
-    <h3>Accessories</h3>
-    <p>Find keyboards, mice and other useful computer accessories.</p>
-</div>
-        </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <small>NEW ARRIVAL</small>
+      <h1>Pure sound.<br><span>Zero noise.</span></h1>
+      <p>Aura Pro wireless headphones</p>
+      <button class="primary" data-view="12">Shop now <span>→</span></button>
+    </section>
+    
+    <section id="categories">
+      <div class="line"><h2>Shop by category</h2><button data-filter="All">View all products →</button></div>
+      <div id="tiles"></div>
     </section>
     <section id="shop">
       <div class="line">
