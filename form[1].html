@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | ElectroMart</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body id="home">
+  <div id="load-help" style="padding:16px;background:#ffefbb;color:#112342">If the store looks incomplete, extract the entire ZIP first. Open index.html from the extracted folder with styles.css, script.js and images beside it.</div>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="index.html"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#2463ff" d="M13 1H30L18 15H29L4 36L12 21H1Z"/></svg>Electro<span>Mart</span></a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#shop">Shop</a>
+        <a href="index.html#gaming">Gaming</a>
+        <a href="index.html#deals">Deals</a>
+        <a href="about.html">About</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="orders.html">My orders</a>
+      </nav>
+      <a class="primary return" href="index.html#basket">View cart →</a>
+    </div>
+  </header>
+  <main class="wrap inner">
+<section id="checkout">
+  <a href="index.html#shop">← Continue shopping</a>
+  <h1>Checkout</h1>
+  <p>Review your items and choose a delivery method.</p>
+  <form id="order" hidden autocomplete="on" method="dialog">
+    <div class="paper">
+      <h2>Contact details</h2>
+      <div class="fields">
+        <label class="full">Full name<input id="customer" name="name" required minlength="2" maxlength="80" pattern=".*\S.*" placeholder="First and last name"></label>
+        <label>Email address<input type="email" name="email" required maxlength="120" placeholder="name@example.com"></label>
+        <label>Mobile number<input type="tel" name="phone" required pattern="(0|\+92)3[0-9]{9}" title="Use 03XXXXXXXXX or +923XXXXXXXXX" placeholder="03XXXXXXXXX"></label>
+      </div>
+      <h2>Delivery address</h2>
+      <div class="fields">
+        <label class="full">Street address<input required minlength="5" name="address" maxlength="160" pattern=".*\S.*" placeholder="House, street and area"></label>
+        <label>City<input required minlength="2" name="city" pattern=".*\S.*" maxlength="60"></label>
+        <label>Province or territory<select required name="region"><option value="">Select region</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Islamabad Capital Territory</option><option>Gilgit-Baltistan</option><option>Azad Jammu and Kashmir</option></select></label>
+        <label>Postal code<input required inputmode name="postcode"="numeric" pattern="[0-9]{5}" placeholder="5 digits" maxlength="5"></label>
+        <label>Country<input readonly value="Pakistan"></label>
+        <label class="full">Delivery notes (optional)<textarea rows="2" name="notes" maxlength="250" placeholder="Landmark or delivery instructions"></textarea></label>
+      </div>
+    </div>
+    <aside class="paper">
+      <h2>Order summary</h2>
+      <div id="items"></div>
+      <label>Delivery method<select id="shipping"><option value="0">Standard · Free</option><option value="350">Express · Rs. 350</option></select></label>
+      <p>Payment · Cash on delivery</p>
+      <div id="totals" aria-live="polite"></div>
+      <button class="primary" type="submit" disabled>Checking availability…</button>
+      <p class="privacy" role="status"></p>
+    </aside>
+  </form>
+  <noscript>Enable JavaScript to view your order.</noscript>
+  <div id="result" hidden class="paper"></div>
+</section>
+
+  </main>
+  <footer><div class="wrap line"><div><b>ElectroMart</b><p>© 2026 ElectroMart · Pakistan<br><a href="tel:+923006125396">0300 6125396</a> · <a href="mailto:electromartofficial@gmail.com">electromartofficial@gmail.com</a></p></div>
+    <a href="index.html#shop">Shop</a><a href="about.html">About us</a><a href="faqs.html">FAQs</a><a href="orders.html">My orders</a><a href="index.html#basket">View cart</a><a href="#home">Back to top ↑</a></div></footer>
+</body>
+</html>
