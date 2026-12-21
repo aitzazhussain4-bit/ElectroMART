@@ -52,9 +52,9 @@ ElectroMart/
 
 | Member | Responsibility |
 |---|---|
-| Member 1 | Home Page and Products Page |
-| Member 2 | Order Form and About Us Page |
-| Member 3 | Website Styling and Integration |
+| Aitzaz Hussain| Home Page and Products Page |
+| Ayesha Siddique| Order Form and About Us Page |
+| Aleena Naseer| Website Styling and Integration |
 
 ## Features
 - Simple and user-friendly interface.
