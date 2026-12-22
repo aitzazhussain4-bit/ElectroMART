@@ -1,565 +1,522 @@
+
+// ==========================================
+// ELECTROMART - MAIN JAVASCRIPT
+// ==========================================
+
+const $ = (selector) => document.querySelector(selector);
+
+const money = (amount) =>
+  "Rs. " + Number(amount).toLocaleString("en-PK");
+
+// ==========================================
+// PRODUCT DATA
+// ==========================================
+
 const products = [
-  ["iPhone 15", "Phones", "128 GB · OLED display", 219000, 239000],
-  ["Galaxy S24 Ultra", "Phones", "256 GB · AMOLED", 289000, 319000],
-  ["Pixel 8", "Phones", "128 GB · AI camera", 139000],
-  ["OnePlus 12", "Phones", "256 GB · Fast charging", 169000],
-  ["Vivo V30", "Phones", "256 GB · Portrait camera", 89900],
-  ["Xiaomi 14", "Phones", "256 GB · Flagship chipset", 159900],
+  { id: 1, name: "iPhone 15", category: "Phones", price: 219000, image: "iphone-15.webp" },
+  { id: 2, name: "Samsung Galaxy S24 Ultra", category: "Phones", price: 289000, image: "galaxy-s24-ultra.webp" },
+  { id: 3, name: "Google Pixel 8", category: "Phones", price: 159000, image: "pixel-8.webp" },
+  { id: 4, name: "OnePlus 12", category: "Phones", price: 185000, image: "oneplus-12.webp" },
+  { id: 5, name: "Vivo V30", category: "Phones", price: 115000, image: "vivo-v30.webp" },
+  { id: 6, name: "Xiaomi 14", category: "Phones", price: 199000, image: "xiaomi-14.webp" },
 
-  ["MacBook Air", "Laptops", "M-series · 256 GB SSD", 249000, 269000],
-  ["Dell Inspiron", "Laptops", "Core i5 · 8 GB RAM", 129000],
-  ["MSI Gaming Laptop", "Laptops", "RTX graphics · 16 GB RAM", 279000],
-  ["HP Pavilion", "Laptops", "Core i5 · 512 GB SSD", 145000, 159000],
-  ["ASUS ROG Laptop", "Laptops", "RTX graphics · 16 GB RAM", 329000],
-  ["Lenovo IdeaPad", "Laptops", "Ryzen 5 · 512 GB SSD", 119000],
+  { id: 7, name: "MacBook Air", category: "Laptops", price: 249000, image: "macbook-air.webp" },
+  { id: 8, name: "Dell Inspiron", category: "Laptops", price: 155000, image: "dell-inspiron.webp" },
+  { id: 9, name: "MSI Gaming Laptop", category: "Laptops", price: 285000, image: "msi-gaming-laptop.webp" },
+  { id: 10, name: "HP Pavilion", category: "Laptops", price: 145000, image: "hp-pavilion.webp" },
+  { id: 11, name: "ASUS ROG Laptop", category: "Laptops", price: 320000, image: "asus-rog-laptop.webp" },
+  { id: 12, name: "Lenovo IdeaPad", category: "Laptops", price: 135000, image: "lenovo-ideapad.webp" },
 
-  ["Aura Pro", "Headphones", "Wireless · Noise cancelling", 14999, 19999],
-  ["Sony Wireless Headphones", "Headphones", "Bluetooth · Over-ear", 34900],
-  ["Air Mini Earbuds", "Headphones", "Wireless · Charging case", 6200],
-  ["JBL Wireless Headphones", "Headphones", "Deep bass · Bluetooth", 12900],
-  ["HyperX Gaming Headset", "Headphones", "Boom mic · Wired", 11500],
-  ["Galaxy Buds", "Headphones", "Compact · Wireless", 21900],
+  { id: 13, name: "Aura Pro", category: "Audio", price: 14999, image: "aura-pro.webp" },
+  { id: 14, name: "Sony Wireless Headphones", category: "Audio", price: 12500, image: "sony-wireless-headphones.webp" },
+  { id: 15, name: "Air Mini Earbuds", category: "Audio", price: 6500, image: "air-mini-earbuds.webp" },
+  { id: 16, name: "JBL Wireless Headphones", category: "Audio", price: 9500, image: "jbl-wireless-headphones.webp" },
+  { id: 17, name: "HyperX Gaming Headset", category: "Audio", price: 18000, image: "hyperx-gaming-headset.webp" },
+  { id: 18, name: "Galaxy Buds", category: "Audio", price: 14500, image: "galaxy-buds.webp" },
 
-  ["Pulse RGB Mouse", "Mice", "Gaming · RGB lighting", 4500],
-  ["Logitech Wireless Mouse", "Mice", "Lightweight · Wireless", 6900],
-  ["Logitech Ergonomic Mouse", "Mice", "Precision · Multi-device", 14900],
-  ["Blue Wireless Mouse", "Mice", "Compact · USB receiver", 2200],
-  ["Razer Gaming Mouse", "Mice", "Optical sensor · RGB", 8900, 9900],
-  ["Red Travel Mouse", "Mice", "Portable · Wireless", 1900],
+  { id: 19, name: "Pulse RGB Mouse", category: "Accessories", price: 4500, image: "pulse-rgb-mouse.webp" },
+  { id: 20, name: "Logitech Wireless Mouse", category: "Accessories", price: 3200, image: "logitech-wireless-mouse.webp" },
+  { id: 21, name: "Logitech Ergonomic Mouse", category: "Accessories", price: 5500, image: "logitech-ergonomic-mouse.webp" },
+  { id: 22, name: "Blue Wireless Mouse", category: "Accessories", price: 2500, image: "blue-wireless-mouse.webp" },
+  { id: 23, name: "Razer Gaming Mouse", category: "Accessories", price: 8900, image: "razer-gaming-mouse.webp" },
+  { id: 24, name: "Red Travel Mouse", category: "Accessories", price: 2200, image: "red-travel-mouse.webp" },
 
-  ["Prism K68", "Keyboards", "Mechanical · RGB", 8500, 10000],
-  ["Classic Full-size Keyboard", "Keyboards", "Wired · Full layout", 2500],
-  ["Slim Wireless Keyboard", "Keyboards", "Low profile · Bluetooth", 4900],
-  ["RGB Gaming Keyboard", "Keyboards", "Mechanical · Backlit", 10900],
-  ["Retro Compact Keyboard", "Keyboards", "Round keys · Wireless", 5900],
-  ["Blue Mechanical Keyboard", "Keyboards", "Tactile switches · Compact", 7900],
+  { id: 25, name: "Prism K68 Keyboard", category: "Accessories", price: 8500, image: "prism-k68.webp" },
+  { id: 26, name: "Classic Full Size Keyboard", category: "Accessories", price: 3500, image: "classic-full-size-keyboard.webp" },
+  { id: 27, name: "Slim Wireless Keyboard", category: "Accessories", price: 4200, image: "slim-wireless-keyboard.webp" },
+  { id: 28, name: "RGB Gaming Keyboard", category: "Accessories", price: 7500, image: "rgb-gaming-keyboard.webp" },
+  { id: 29, name: "Retro Compact Keyboard", category: "Accessories", price: 6000, image: "retro-compact-keyboard.webp" },
+  { id: 30, name: "Blue Mechanical Keyboard", category: "Accessories", price: 9200, image: "blue-mechanical-keyboard.webp" },
 
-  ["Vortex Gaming PC", "Gaming", "32 GB RAM · 1 TB SSD", 249000, 280000],
-  ["Frost Gaming PC", "Gaming", "16 GB RAM · 1 TB SSD", 189000],
-  ["DualSense Controller", "Gaming", "Wireless · Haptic feedback", 19900],
-  ["Xbox Wireless Controller", "Gaming", "Wireless · USB-C", 17900],
-  ["ROG Gaming Monitor", "Gaming", "27 inch · High refresh rate", 69900],
-  ["Echo Gaming Headset", "Gaming", "Over-ear · Boom microphone", 9800]
+  { id: 31, name: "Vortex Gaming PC", category: "Gaming", price: 249000, image: "vortex-gaming-pc.webp" },
+  { id: 32, name: "Frost Gaming PC", category: "Gaming", price: 225000, image: "frost-gaming-pc.webp" },
+  { id: 33, name: "DualSense Controller", category: "Gaming", price: 18500, image: "dualsense-controller.webp" },
+  { id: 34, name: "Xbox Wireless Controller", category: "Gaming", price: 16500, image: "xbox-wireless-controller.webp" },
+  { id: 35, name: "ROG Gaming Monitor", category: "Gaming", price: 85000, image: "rog-gaming-monitor.webp" },
+  { id: 36, name: "Echo Gaming Headset", category: "Gaming", price: 12000, image: "echo-gaming-headset.webp" }
 ];
 
-const $ = selector => document.querySelector(selector);
-const money = value => "Rs. " + Number(value).toLocaleString("en-US");
-const CART_KEY = "electromart-cart-v1";
+// ==========================================
+// SHOPPING CART
+// ==========================================
 
-function readCart() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(CART_KEY));
-    return saved && typeof saved === "object" ? saved : {};
-  } catch {
-    return {};
-  }
-}
-
-let cart = readCart();
-let activeCategory = "All";
+let cart = JSON.parse(localStorage.getItem("electromartCart")) || [];
 
 function saveCart() {
-  try {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  } catch {}
-
-  const count = Object.values(cart).reduce(
-    (sum, quantity) => sum + quantity, 0
-  );
-
-  if ($("#count")) {
-    $("#count").textContent = count;
-  }
+  localStorage.setItem("electromartCart", JSON.stringify(cart));
+  updateCartCount();
 }
 
-function productPicture(index) {
-  return `<span class="pic pic-${index}" role="img"
-    aria-label="${products[index][0]}"></span>`;
-}
+function updateCartCount() {
+  const count = $("#count");
 
-// Display categories
-function renderCategories() {
-  const tiles = $("#tiles");
-  if (!tiles) return;
-
-  const categories = [
-    "Phones",
-    "Laptops",
-    "Headphones",
-    "Mice",
-    "Keyboards",
-    "Gaming"
-  ];
-
-  tiles.innerHTML = categories.map(category => {
-    const index = products.findIndex(
-      product => product[1] === category
-    );
-
-    return `<button type="button" data-filter="${category}">
-      ${productPicture(index)}
-      ${category}
-    </button>`;
-  }).join("");
-}
-
-// Display products
-function renderProducts() {
-  const container = $("#products");
-  if (!container) return;
-
-  const searchInput =
-    document.querySelector("#search") ||
-    document.querySelector('input[type="search"]') ||
-    document.querySelector("input");
-
-  const sortSelect =
-    document.querySelector("#sort") ||
-    document.querySelector("select");
-
-  const term = searchInput
-    ? searchInput.value.trim().toLowerCase()
-    : "";
-
-  const sortOrder = sortSelect
-    ? Number(sortSelect.value)
-    : 0;
-
-  let matches = products.map((product, index) => ({
-    product,
-    index
-  }));
-
-  matches = matches.filter(({ product }) => {
-    const categoryMatch =
-      activeCategory === "All" ||
-      product[1] === activeCategory;
-
-    const text = product.slice(0, 3).join(" ").toLowerCase();
-
-    const searchMatch = term
-      .split(/\s+/)
-      .every(word => text.includes(word));
-
-    return categoryMatch && searchMatch;
-  });
-
-  if (sortOrder !== 0) {
-    matches.sort((a, b) =>
-      sortOrder * (a.product[3] - b.product[3])
+  if (count) {
+    count.textContent = cart.reduce(
+      (total, item) => total + item.quantity,
+      0
     );
   }
-
-  const title = $("#title");
-
-  if (title) {
-    title.textContent = term
-      ? "Search results"
-      : activeCategory === "All"
-        ? "Explore all products"
-        : activeCategory;
-  }
-
-  const reset = $("#reset");
-
-  if (reset) {
-    reset.hidden = !term && activeCategory === "All";
-  }
-
-  container.innerHTML = matches.map(({ product, index }) => {
-    const [name, , description, price, oldPrice] = product;
-
-    const discount = oldPrice
-      ? `<em>-${Math.round(100 * (1 - price / oldPrice))}%</em>`
-      : "";
-
-    return `<article>
-      ${discount}
-
-      <div class="view">
-        ${productPicture(index)}
-        <h3>${name}</h3>
-      </div>
-
-      <p>${description}</p>
-
-      <div>
-        <strong>${money(price)}</strong>
-        ${oldPrice ? `<del>${money(oldPrice)}</del>` : ""}
-      </div>
-
-      <div class="actions">
-        <button class="primary" type="button"
-          data-add="${index}">
-          Add to Cart
-        </button>
-
-        <a class="buy" href="form.html?product=${index}">
-          Buy Now
-        </a>
-      </div>
-    </article>`;
-  }).join("") || "<p>No products found. Try another search.</p>";
 }
 
-// Filter products by category
-function browse(category) {
-  activeCategory = category;
-  renderProducts();
+function addToCart(id) {
+  const product = products.find((item) => item.id === id);
 
-  $("#shop")?.scrollIntoView({
-    behavior: "smooth"
-  });
+  if (!product) return;
+
+  const existing = cart.find((item) => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      quantity: 1
+    });
+  }
+
+  saveCart();
+  showToast(product.name + " added to cart");
 }
 
-// Show cart
-function showCart() {
-  const entries = Object.entries(cart).filter(
-    ([id, quantity]) =>
-      products[Number(id)] && Number(quantity) > 0
-  );
+function removeFromCart(id) {
+  cart = cart.filter((item) => item.id !== id);
+  saveCart();
+  showCart();
+}
 
-  if (entries.length === 0) {
-    alert("Your cart is empty.");
+function changeQuantity(id, amount) {
+  const item = cart.find((product) => product.id === id);
+
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    removeFromCart(id);
     return;
   }
 
-  let subtotal = 0;
-
-  const lines = entries.map(([id, quantity]) => {
-    const product = products[Number(id)];
-    const lineTotal = product[3] * quantity;
-
-    subtotal += lineTotal;
-
-    return `${product[0]} x ${quantity} — ${money(lineTotal)}`;
-  });
-
-  const message =
-    "YOUR CART\n\n" +
-    lines.join("\n") +
-    `\n\nSubtotal: ${money(subtotal)}`;
-
-  if (confirm(message + "\n\nPress OK to continue to checkout.")) {
-    const items = entries
-      .map(([id, quantity]) => `${id}x${quantity}`)
-      .join(",");
-
-    location.href =
-      "form.html?items=" + encodeURIComponent(items);
-  }
+  saveCart();
+  showCart();
 }
 
-// Add product to cart
-function addToCart(index) {
-  cart[index] = Math.min(
-    99,
-    (Number(cart[index]) || 0) + 1
+function showCart() {
+  if (cart.length === 0) {
+    alert("Your shopping cart is empty.");
+    return;
+  }
+
+  let message = "YOUR ELECTROMART CART\n\n";
+
+  cart.forEach((item) => {
+    message +=
+      item.name +
+      " x " +
+      item.quantity +
+      " = " +
+      money(item.price * item.quantity) +
+      "\n";
+  });
+
+  const subtotal = cart.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0
   );
 
-  saveCart();
+  message += "\nSubtotal: " + money(subtotal);
 
+  if (confirm(message + "\n\nContinue to checkout?")) {
+    const items = encodeURIComponent(JSON.stringify(cart));
+    window.location.href = "form.html?items=" + items;
+  }
+}
+
+// ==========================================
+// PRODUCT DISPLAY
+// ==========================================
+
+function renderProducts(list = products) {
+  const container = $("#products");
+
+  if (!container) return;
+
+  if (list.length === 0) {
+    container.innerHTML = "<p>No products found.</p>";
+    return;
+  }
+
+  container.innerHTML = list.map((product) => `
+    <article class="product-card">
+      <img
+        src="images/${product.image}"
+        alt="${product.name}"
+        loading="lazy"
+      >
+
+      <div class="product-info">
+        <h3>${product.name}</h3>
+        <p class="category">${product.category}</p>
+        <strong>${money(product.price)}</strong>
+
+        <button
+          type="button"
+          onclick="addToCart(${product.id})"
+        >
+          Add to Cart
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+// ==========================================
+// SEARCH, FILTER AND SORT
+// ==========================================
+
+function setupProducts() {
+  const search = $("#search");
+  const sort = $("#sort");
+  const title = $("#title");
+  const reset = $("#reset");
+  const tiles = $("#tiles");
+
+  let selectedCategory = "All";
+
+  function updateProducts() {
+    let filtered = [...products];
+
+    if (selectedCategory !== "All") {
+      filtered = filtered.filter(
+        (product) => product.category === selectedCategory
+      );
+    }
+
+    if (search) {
+      const query = search.value.toLowerCase().trim();
+
+      filtered = filtered.filter((product) =>
+        product.name.toLowerCase().includes(query)
+      );
+    }
+
+    if (sort) {
+      if (sort.value === "low") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sort.value === "high") {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sort.value === "name") {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+    }
+
+    if (title) {
+      title.textContent =
+        selectedCategory === "All"
+          ? "All Products"
+          : selectedCategory;
+    }
+
+    renderProducts(filtered);
+  }
+
+  if (search) {
+    search.addEventListener("input", updateProducts);
+  }
+
+  if (sort) {
+    sort.addEventListener("change", updateProducts);
+  }
+
+  if (tiles) {
+    tiles.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-category]");
+
+      if (!button) return;
+
+      selectedCategory = button.dataset.category;
+      updateProducts();
+    });
+  }
+
+  if (reset) {
+    reset.addEventListener("click", () => {
+      selectedCategory = "All";
+
+      if (search) search.value = "";
+      if (sort) sort.value = "";
+
+      updateProducts();
+    });
+  }
+
+  updateProducts();
+}
+
+// ==========================================
+// TOAST MESSAGE
+// ==========================================
+
+function showToast(message) {
   const toast = $("#toast");
 
-  if (toast) {
-    toast.textContent = products[index][0] + " added to cart";
-    toast.classList.add("show");
-
-    window.clearTimeout(window.electroMartToastTimer);
-
-    window.electroMartToastTimer = window.setTimeout(
-      () => toast.classList.remove("show"),
-      2000
-    );
+  if (!toast) {
+    alert(message);
+    return;
   }
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
 }
 
-// Home / shop page
-if ($("#products")) {
-  renderCategories();
-  saveCart();
-  renderProducts();
+// ==========================================
+// BUY NOW BUTTON
+// ==========================================
 
-  const searchInput =
-    document.querySelector("#search") ||
-    document.querySelector('input[type="search"]') ||
-    document.querySelector("input");
+function buyNow(id) {
+  const product = products.find((item) => item.id === id);
 
-  if (searchInput) {
-    searchInput.addEventListener("input", renderProducts);
-  }
+  if (!product) return;
 
-  const sortSelect =
-    document.querySelector("#sort") ||
-    document.querySelector("select");
+  const selectedItem = [{
+    id: product.id,
+    name: product.name,
+    price: product.price,
+    image: product.image,
+    quantity: 1
+  }];
 
-  if (sortSelect) {
-    sortSelect.addEventListener("change", renderProducts);
-  }
+  const items = encodeURIComponent(JSON.stringify(selectedItem));
 
-  $("#reset")?.addEventListener("click", () => {
-    if (searchInput) searchInput.value = "";
-
-    activeCategory = "All";
-    renderProducts();
-  });
-
-  $("#cart")?.addEventListener("click", showCart);
-
-  document.addEventListener("click", event => {
-    const button = event.target.closest("button");
-    if (!button) return;
-
-    if (button.dataset.filter) {
-      browse(button.dataset.filter);
-    }
-
-    if (button.dataset.add !== undefined) {
-      addToCart(Number(button.dataset.add));
-    }
-  });
+  window.location.href = "form.html?items=" + items;
 }
 
-// Checkout page
+// ==========================================
+// CHECKOUT AND ORDER FORM
+// ==========================================
+
 function setupCheckout() {
   const orderForm = $("#order");
+
   if (!orderForm) return;
 
-  const params = new URLSearchParams(location.search);
-  const basket = {};
+  orderForm.hidden = false;
 
-  const singleProduct = params.get("product");
+  const params = new URLSearchParams(window.location.search);
+  let orderItems = [];
 
-  const selectedItems = singleProduct !== null
-    ? `${singleProduct}x1`
-    : (params.get("items") || "");
+  try {
+    const savedItems = params.get("items");
 
-  selectedItems.split(",").forEach(entry => {
-    const match = /^(0|[1-9][0-9]?)x([1-9][0-9]{0,5})$/.exec(entry);
+    if (savedItems) {
+      orderItems = JSON.parse(savedItems);
+    } else if (params.has("product")) {
+      const product = products[0];
 
-    if (match && products[Number(match[1])]) {
-      basket[match[1]] = Math.min(99, Number(match[2]));
+      orderItems = [{
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        image: product.image,
+        quantity: 1
+      }];
     }
-  });
+  } catch (error) {
+    console.error("Unable to read cart items:", error);
+    orderItems = [];
+  }
 
   const itemsBox = $("#items");
-  const shippingSelect = $("#shipping");
-  const totalsBox = $("#totals");
-  const resultBox = $("#result");
+  const shipping = $("#shipping");
+  const totals = $("#totals");
+  const result = $("#result");
 
-  function showResult(message) {
+  if (!Array.isArray(orderItems) || orderItems.length === 0) {
     orderForm.hidden = true;
 
-    if (resultBox) {
-      resultBox.hidden = false;
-      resultBox.innerHTML = message +
-        '<p><a href="index.html#shop">Return to shop →</a></p>';
+    if (result) {
+      result.textContent = "Your cart is empty. Please add products first.";
     }
+
+    return;
   }
 
-  // Update checkout products and total
+  const subtotal = orderItems.reduce(
+    (total, item) =>
+      total + Number(item.price) * Number(item.quantity),
+    0
+  );
+
   function updateOrder() {
-    const entries = Object.entries(basket);
-
-    if (!entries.length) {
-      showResult(
-        "<h2>No products selected</h2>" +
-        "<p>Return to the shop and add a product to your cart.</p>"
-      );
-      return;
-    }
-
-    let subtotal = 0;
-
-    itemsBox.innerHTML = entries.map(([id, quantity]) => {
-      const product = products[Number(id)];
-      const lineTotal = product[3] * quantity;
-
-      subtotal += lineTotal;
-
-      return `<div class="row">
-        ${productPicture(Number(id))}
-
-        <div>
-          <b>${product[0]}</b><br>
-          ${money(product[3])} each
-
-          <div class="step">
-            <button type="button"
-              data-id="${id}" data-change="-1">−</button>
-
-            ${quantity}
-
-            <button type="button"
-              data-id="${id}" data-change="1">+</button>
-          </div>
-        </div>
-
-        <b>${money(lineTotal)}</b>
-      </div>`;
-    }).join("");
-
-    const delivery = shippingSelect
-      ? Number(shippingSelect.value)
-      : 0;
-
+    const delivery = Number(shipping?.value || 200);
     const total = subtotal + delivery;
 
-    if (totalsBox) {
-      totalsBox.innerHTML = `
-        <div class="line">
-          Subtotal <span>${money(subtotal)}</span>
+    if (itemsBox) {
+      itemsBox.innerHTML = orderItems.map((item) => `
+        <div class="order-item">
+          <span>${item.name} x ${item.quantity}</span>
+          <strong>${money(item.price * item.quantity)}</strong>
         </div>
+      `).join("");
+    }
 
-        <div class="line">
-          Delivery <span>${delivery ? money(delivery) : "Free"}</span>
-        </div>
-
-        <div class="line">
-          Total <strong>${money(total)}</strong>
-        </div>
+    if (totals) {
+      totals.innerHTML = `
+        <p>Subtotal: ${money(subtotal)}</p>
+        <p>Delivery: ${money(delivery)}</p>
+        <h3>Total: ${money(total)}</h3>
       `;
     }
+
+    return { delivery, total };
   }
 
-  shippingSelect?.addEventListener("change", updateOrder);
+  if (shipping) {
+    shipping.addEventListener("change", updateOrder);
+  }
 
-  // Increase or decrease product quantity
-  itemsBox?.addEventListener("click", event => {
-    const button = event.target.closest("button[data-id]");
-    if (!button) return;
+  updateOrder();
 
-    const id = button.dataset.id;
-
-    basket[id] = Math.min(
-      99,
-      (basket[id] || 0) + Number(button.dataset.change)
-    );
-
-    if (basket[id] <= 0) {
-      delete basket[id];
-    }
-
-    updateOrder();
-  });
-
-  // Submit order
-  orderForm.addEventListener("submit", event => {
+  orderForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    if (!orderForm.reportValidity()) return;
+    const name = orderForm.querySelector('[name="name"]')?.value.trim();
+    const phone = orderForm.querySelector('[name="phone"]')?.value.trim();
+    const email = orderForm.querySelector('[name="email"]')?.value.trim();
+    const address = orderForm.querySelector('[name="address"]')?.value.trim();
+    const city = orderForm.querySelector('[name="city"]')?.value.trim();
+    const region = orderForm.querySelector('[name="region"]')?.value.trim();
+    const postcode = orderForm.querySelector('[name="postcode"]')?.value.trim();
+    const notes = orderForm.querySelector('[name="notes"]')?.value.trim();
 
-    const entries = Object.entries(basket);
-
-    if (!entries.length) {
-      showResult(
-        "<h2>Your cart is empty</h2>" +
-        "<p>Please return to the shop.</p>"
-      );
+    if (!name || !phone || !address || !city || !region) {
+      alert("Please fill in all required fields.");
       return;
     }
 
-    const customer = Object.fromEntries(
-      new FormData(orderForm).entries()
-    );
+    const { delivery, total } = updateOrder();
 
-    const delivery = shippingSelect
-      ? Number(shippingSelect.value)
-      : 0;
+    let message = "ELECTROMART - NEW ORDER\n\n";
 
-    const subtotal = entries.reduce(
-      (sum, [id, quantity]) =>
-        sum + products[Number(id)][3] * quantity,
-      0
-    );
+    message += "Customer: " + name + "\n";
+    message += "Phone: " + phone + "\n";
+    message += "Email: " + (email || "Not provided") + "\n";
+    message += "Address: " + address + "\n";
+    message += "City: " + city + "\n";
+    message += "Region: " + region + "\n";
+    message += "Postcode: " + (postcode || "Not provided") + "\n\n";
 
-    const total = subtotal + delivery;
+    message += "ORDER DETAILS\n";
 
-    const reference =
-      "EM-" + Date.now().toString(36).toUpperCase();
+    orderItems.forEach((item) => {
+      message +=
+        item.name +
+        " x " +
+        item.quantity +
+        " = " +
+        money(item.price * item.quantity) +
+        "\n";
+    });
 
-    const lines = entries.map(([id, quantity]) =>
-      `${products[Number(id)][0]} x ${quantity} — ` +
-      `${money(products[Number(id)][3] * quantity)}`
-    );
+    message += "\nSubtotal: " + money(subtotal);
+    message += "\nDelivery: " + money(delivery);
+    message += "\nTotal: " + money(total);
+    message += "\nPayment: Cash on Delivery";
+    message += "\nNotes: " + (notes || "None");
 
-    const orderMessage = [
-      "ElectroMart Order: " + reference,
-      ...lines,
-      "Subtotal: " + money(subtotal),
-      "Delivery: " + (delivery ? money(delivery) : "Free"),
-      "Total: " + money(total),
-      "Payment: Cash on delivery",
-      "Name: " + (customer.name || ""),
-      "Phone: " + (customer.phone || ""),
-      "Email: " + (customer.email || ""),
-      "Address: " + (customer.address || ""),
-      "City: " + (customer.city || ""),
-      "Region: " + (customer.region || ""),
-      "Postcode: " + (customer.postcode || ""),
-      "Notes: " + (customer.notes || "")
-    ].filter(Boolean).join("\n");
+    if (result) {
+      result.textContent =
+        "Your order message is ready. Choose WhatsApp or email to send it.";
+    }
+
+    const whatsappNumber = "923006125396";
+    const emailAddress = "electromartofficial@gmail.com";
 
     const whatsappLink =
-      "https://wa.me/923006125396?text=" +
-      encodeURIComponent(orderMessage);
+      "https://wa.me/" +
+      whatsappNumber +
+      "?text=" +
+      encodeURIComponent(message);
 
     const emailLink =
-      "mailto:electromartofficial@gmail.com?subject=" +
-      encodeURIComponent("ElectroMart order " + reference) +
-      "&body=" + encodeURIComponent(orderMessage);
+      "mailto:" +
+      emailAddress +
+      "?subject=" +
+      encodeURIComponent("New ElectroMart Order") +
+      "&body=" +
+      encodeURIComponent(message);
 
-    showResult(`
-      <small>ORDER READY</small>
-
-      <h2>${reference}</h2>
-
-      <p>
-        Your order total is <strong>${money(total)}</strong>.
-        Choose an option below to send your order details to ElectroMart.
-      </p>
-
-      <p>
-        <a class="primary" href="${whatsappLink}"
-          target="_blank" rel="noopener">
-          Send via WhatsApp ↗
-        </a>
-      </p>
-
-      <p>
-        <a class="primary" href="${emailLink}">
-          Send via email
-        </a>
-      </p>
-    `);
-  });
-
-  updateOrder();
-}
-
-setupCheckout();
-
-// FAQ search
-if ($("#find")) {
-  $("#find").addEventListener("input", event => {
-    const query = event.target.value.trim().toLowerCase();
-
-    document.querySelectorAll("details").forEach(item => {
-      item.hidden = !item.textContent
-        .toLowerCase()
-        .includes(query);
-    });
-
-    document.querySelectorAll(".group").forEach(group => {
-      group.hidden = !group.querySelector(
-        "details:not([hidden])"
-      );
-    });
-
-    if ($("#none")) {
-      $("#none").hidden = Boolean(
-        document.querySelector("details:not([hidden])")
-      );
+    if (confirm("Press OK to send your order through WhatsApp. Press Cancel for email.")) {
+      window.open(whatsappLink, "_blank");
+    } else {
+      window.location.href = emailLink;
     }
   });
 }
+
+// ==========================================
+// FAQ SEARCH
+// ==========================================
+
+function setupFAQs() {
+  const search = $("#find");
+  const questions = document.querySelectorAll("details");
+  const none = $("#none");
+
+  if (!search) return;
+
+  function filterFAQs() {
+    const query = search.value.toLowerCase().trim();
+    let visible = 0;
+
+    questions.forEach((question) => {
+      const matches = question.textContent.toLowerCase().includes(query);
+
+      question.hidden = !matches;
+
+      if (matches) visible++;
+    });
+
+    if (none) {
+      none.hidden = visible !== 0;
+    }
+  }
+
+  search.addEventListener("input", filterFAQs);
+  filterFAQs();
+}
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  updateCartCount();
+  setupProducts();
+  setupCheckout();
+  setupFAQs();
+});
+```
