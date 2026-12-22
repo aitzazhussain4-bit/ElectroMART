@@ -1,239 +1,31 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>FAQs | ElectroMart</title>
-
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
 </head>
-
 <body id="home">
-
+  <div id="load-help" style="padding:16px;background:#ffefbb;color:#112342">If the store looks incomplete, extract the entire ZIP first. Open index.html from the extracted folder with styles.css, script.js and images beside it.</div>
   <header>
     <div class="wrap bar">
-
-      <a class="logo" href="index.html">
-        <svg viewBox="0 0 32 36" aria-hidden="true">
-          <path fill="#2463ff" d="M13 1H30L18 15H29L4 36L12 21H1Z"/>
-        </svg>
-        Electro<span>Mart</span>
-      </a>
-
-      <nav aria-label="Main navigation">
+      <a class="logo" href="index.html"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#2463ff" d="M13 1H30L18 15H29L4 36L12 21H1Z"/></svg>Electro<span>Mart</span></a>
+      <nav aria-label="Main">
         <a href="index.html">Home</a>
         <a href="index.html#shop">Shop</a>
+        <a href="index.html#gaming">Gaming</a>
+        <a href="index.html#deals">Deals</a>
         <a href="about.html">About</a>
-        <a href="faqs.html" aria-current="page">FAQs</a>
+        <a aria-current="page" href="faqs.html">FAQs</a>
+        <a href="orders.html">My orders</a>
       </nav>
-
-      <a class="primary return" href="index.html#shop">
-        Shop now →
-      </a>
-
+      <a class="primary return" href="index.html#basket">View cart →</a>
     </div>
   </header>
-
-  <main class="wrap inner">
-
-    <section class="story">
-
-      <small>HELP CENTRE</small>
-
-      <h1>Frequently asked questions</h1>
-
-      <input
-        id="find"
-        type="search"
-        aria-label="Search FAQs"
-        placeholder="Search orders, payment, delivery..."
-      >
-
-      <p>
-        Need more help?
-
-        <a href="https://wa.me/923006125396">
-          WhatsApp 0300 6125396
-        </a>
-
-        or
-
-        <a href="mailto:electromartofficial@gmail.com">
-          email us
-        </a>.
-      </p>
-
-      <p id="none" hidden>
-        No results. Try "delivery" or "order".
-      </p>
-
-      <!-- Shopping FAQs -->
-      <section class="group">
-
-        <h2>Shopping</h2>
-
-        <details>
-          <summary>How can I find a product?</summary>
-          <p>
-            Visit the Shop section and browse products by category.
-            You can also use the search bar to find a specific product.
-          </p>
-        </details>
-
-        <details>
-          <summary>Can I search for products?</summary>
-          <p>
-            Yes. Use the search bar on the home page to find products
-            by their name or description.
-          </p>
-        </details>
-
-        <details>
-          <summary>Which model will I receive?</summary>
-          <p>
-            Check the product name and description before ordering.
-            Product images are illustrative, so confirm the exact
-            model and specifications with the store if needed.
-          </p>
-        </details>
-
-        <details>
-          <summary>How can I add products to my cart?</summary>
-          <p>
-            Select Add to Cart on a product. You can add multiple
-            products and review your cart before checkout.
-          </p>
-        </details>
-
-      </section>
-
-      <!-- Orders and Payment FAQs -->
-      <section class="group">
-
-        <h2>Orders and payment</h2>
-
-        <details>
-          <summary>How do I place an order?</summary>
-          <p>
-            Select Buy Now for one product or add products to your
-            cart. Continue to checkout, enter your contact and
-            delivery details, review your order and select Place Order.
-          </p>
-        </details>
-
-        <details>
-          <summary>When do I pay?</summary>
-          <p>
-            Payment is made through Cash on Delivery.
-            You pay when your order arrives.
-          </p>
-        </details>
-
-        <details>
-          <summary>Will I receive an order confirmation?</summary>
-          <p>
-            After placing your order, you can send the prepared
-            order details through WhatsApp or email. Make sure
-            you press Send in the selected application.
-          </p>
-        </details>
-
-        <details>
-          <summary>Can I change or cancel an order?</summary>
-          <p>
-            Before submitting your order, you can change product
-            quantities and delivery details. After sending your
-            order, contact us through WhatsApp with your order
-            reference to request a change or cancellation.
-          </p>
-        </details>
-
-      </section>
-
-      <!-- Delivery and Aftercare FAQs -->
-      <section class="group">
-
-        <h2>Delivery and aftercare</h2>
-
-        <details>
-          <summary>What does delivery cost?</summary>
-          <p>
-            Standard delivery is free. Express delivery costs
-            Rs. 350. You can select your preferred delivery
-            method during checkout.
-          </p>
-        </details>
-
-        <details>
-          <summary>When will my order arrive?</summary>
-          <p>
-            Delivery time depends on your city, product availability
-            and selected delivery method. Contact the store to
-            confirm the expected arrival date.
-          </p>
-        </details>
-
-        <details>
-          <summary>What if an item is damaged or incorrect?</summary>
-          <p>
-            Keep the product packaging and take photos of the issue.
-            Contact us through email or WhatsApp and provide your
-            order reference and a description of the problem.
-          </p>
-        </details>
-
-        <details>
-          <summary>Is there a warranty or return period?</summary>
-          <p>
-            Warranty and return conditions depend on the product
-            and supplier. Contact us to confirm the applicable
-            terms before placing your order.
-          </p>
-        </details>
-
-      </section>
-
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer>
-
-    <div class="wrap line">
-
-      <div>
-
-        <b>ElectroMart</b>
-
-        <p>
-          © 2026 ElectroMart · Pakistan<br>
-
-          <a href="tel:+923006125396">
-            0300 6125396
-          </a>
-
-          ·
-
-          <a href="mailto:electromartofficial@gmail.com">
-            electromartofficial@gmail.com
-          </a>
-        </p>
-
-      </div>
-
-      <a href="index.html#shop">Shop</a>
-      <a href="about.html">About us</a>
-      <a href="faqs.html">FAQs</a>
-      <a href="#home">Back to top ↑</a>
-
-    </div>
-
-  </footer>
-
+  <main class="wrap inner"><section class="story"><small>HELP CENTRE</small><h1>Frequently asked questions</h1><input id="find" type="search" aria-label="Search FAQs" placeholder="Search orders, payment, delivery…"><p>Need more help? <a href="https://wa.me/923006125396">WhatsApp 0300 6125396</a> or <a href="mailto:electromartofficial@gmail.com">email us</a>.</p><p id="none" hidden>No results. Try “delivery” or “order”.</p><section class="group"><h2>Shopping</h2><details><summary>How can I compare two products?</summary><p>Open Product details and choose a second item under Compare with. You’ll see both prices, measurements and features together.</p></details><details><summary>Can I save something for later?</summary><p>Tap the heart on a product. Open the heart in the header to find your saved items in this browser.</p></details><details><summary>Which model will I receive?</summary><p>Check the storage, colour and model you want before ordering. Images are illustrative and specifications may vary by configuration. Include any essential requirements in the delivery notes and confirm the exact model before dispatch.</p></details></section><section class="group"><h2>Orders and payment</h2><details><summary>How do I place an order?</summary><p>Choose Buy Now for one product or add several items to your cart and select Checkout. Enter your details, review quantities and delivery charges, then follow the submission instructions. If you choose WhatsApp or email, press Send in the app to reach us. A prepared message alone does not place an order.</p></details><details><summary>When do I pay?</summary><p>Pay in cash when your order arrives. You won’t be asked to enter a card number, PIN or banking password.</p></details><details><summary>Where can I find my order number?</summary><p>Open <a href="orders.html">My orders</a> in the browser you used for checkout. Keep your reference for enquiries. Clearing browser data removes your local history.</p></details><details><summary>Can I change or cancel an order?</summary><p>Before submitting, use the quantity buttons or edit your delivery details. After sending an order, <a href="https://wa.me/923006125396">message us</a> with your reference. Changes depend on whether the order has already shipped.</p></details></section><section class="group"><h2>Delivery and aftercare</h2><details><summary>What does delivery cost?</summary><p>Standard delivery is free. Express delivery adds Rs. 350 per order. You can switch between them at checkout to see your total.</p></details><details><summary>When will my order arrive?</summary><p>Delivery depends on your city, stock and the service you select. Confirm the expected arrival date with the store before dispatch.</p></details><details><summary>What if an item is damaged or incorrect?</summary><p>Keep the packaging, take photos and report the issue by <a href="mailto:electromartofficial@gmail.com">email</a> or WhatsApp. Include your order number and a short description.</p></details><details><summary>Is there a warranty or return period?</summary><p>Coverage and return conditions depend on the product and supplier. Ask for the applicable terms in writing before accepting the order.</p></details></section></section></main>
+  <footer><div class="wrap line"><div><b>ElectroMart</b><p>© 2026 ElectroMart · Pakistan<br><a href="tel:+923006125396">0300 6125396</a> · <a href="mailto:electromartofficial@gmail.com">electromartofficial@gmail.com</a></p></div>
+    <a href="index.html#shop">Shop</a><a href="about.html">About us</a><a href="faqs.html">FAQs</a><a href="orders.html">My orders</a><a href="index.html#basket">View cart</a><a href="#home">Back to top ↑</a></div></footer>
 </body>
 </html>
-```
